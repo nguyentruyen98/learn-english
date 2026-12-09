@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Speaking Test Grammar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: single reading column, sticky chip nav, each grammar point a section tagged with the test parts it serves */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #17202c;
+  --muted: #5b6676;
+  --line: #dde2ea;
+  --accent: #0d6e66;
+  --accent-soft: #e1f1ef;
+  --key: #9a4d00;
+  --key-soft: #fbefe1;
+  --bad: #b3261e;
+  --bad-soft: #fbe9e7;
+  --good: #1b6b35;
+  --good-soft: #e4f3e8;
+  --pn: #1d5fbf; --pn-soft: #e3edfb;
+  --pv: #b3261e; --pv-soft: #fbe9e7;
+  --pa: #1b6b35; --pa-soft: #e4f3e8;
+  --pd: #8a5a00; --pd-soft: #fbf0d9;
+  --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #19202a; --fg: #e6ebf2; --muted: #98a3b3; --line: #2b3442;
+    --accent: #5fc4b9; --accent-soft: #173330; --key: #f0a660; --key-soft: #3a2816;
+    --bad: #ff8a80; --bad-soft: #3b1d1b; --good: #7fd49a; --good-soft: #17301f; --pn: #8ab8ff; --pn-soft: #1a2a44; --pv: #ff8a80; --pv-soft: #3b1d1b; --pa: #7fd49a; --pa-soft: #17301f; --pd: #f0c060; --pd-soft: #3a2e12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #19202a; --fg: #e6ebf2; --muted: #98a3b3; --line: #2b3442;
+  --accent: #5fc4b9; --accent-soft: #173330; --key: #f0a660; --key-soft: #3a2816;
+  --bad: #ff8a80; --bad-soft: #3b1d1b; --good: #7fd49a; --good-soft: #17301f; --pn: #8ab8ff; --pn-soft: #1a2a44; --pv: #ff8a80; --pv-soft: #3b1d1b; --pa: #7fd49a; --pa-soft: #17301f; --pd: #f0c060; --pd-soft: #3a2e12;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15.5px; line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 64px; }
+
+header.top { display: grid; gap: 10px; padding-bottom: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; font-weight: 800; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+.lede { color: var(--muted); margin: 0; max-width: 62ch; }
+
+.score {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
+  font-size: 14px; color: var(--muted); padding: 12px 14px;
+  border: 1px dashed var(--line); border-radius: 8px; margin-top: 6px;
+}
+.score b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+nav.toc {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding-block: 10px; margin-inline: -16px; padding-inline: 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin;
+}
+nav.toc a {
+  flex: none; font-size: 13px; text-decoration: none; color: var(--fg);
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  white-space: nowrap;
+}
+nav.toc a.p { border-color: var(--key); color: var(--key); }
+nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 4px; font-size: 14px; color: var(--muted); }
+button.toggle {
+  font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  padding: 7px 14px; border-radius: 6px; border: 1px solid var(--accent);
+  background: var(--accent-soft); color: var(--accent);
+}
+button.toggle[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+button.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { display: grid; gap: 22px; margin-top: 14px; }
+section {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 20px 20px 18px; display: grid; gap: 12px; min-width: 0; scroll-margin-top: 64px;
+}
+section.priority { border-color: color-mix(in srgb, var(--key) 45%, var(--line)); }
+.sec-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; }
+h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+h2 .n { font-family: var(--font-mono); font-size: 14px; color: var(--muted); margin-right: 8px; font-weight: 600; }
+.tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.tag { font-family: var(--font-mono); font-size: 11.5px; padding: 2px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); letter-spacing: .03em; }
+.tag.prio { background: var(--key-soft); color: var(--key); }
+h3 { margin: 6px 0 0; font-size: 15px; font-weight: 700; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.formula {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 600;
+  background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+}
+.ex { border-left: 3px solid var(--accent); padding: 6px 0 6px 12px; font-style: italic; color: var(--fg); }
+.ex b { font-style: normal; color: var(--accent); }
+em.hl, b.hl { font-style: normal; font-weight: 700; color: var(--accent); }
+
+.rule {
+  background: var(--key-soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px;
+}
+.rule strong { color: var(--key); }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--bg); font-weight: 600; }
+td b { color: var(--accent); }
+td.bad { color: var(--bad); background: var(--bad-soft); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bad) 50%, transparent); }
+td.good { color: var(--good); background: var(--good-soft); }
+td.good b { color: var(--good); }
+.mono { font-family: var(--font-mono); font-size: 13.5px; }
+
+/* quiz mode: hide the correct column until tapped */
+body.quiz td.good { color: transparent; cursor: pointer; position: relative; user-select: none; }
+body.quiz td.good b { color: transparent; }
+body.quiz td.good::after {
+  content: "Chạm để xem"; position: absolute; left: 12px; top: 8px;
+  color: var(--good); font-size: 13px; font-family: var(--font-mono);
+}
+body.quiz td.good.shown { color: var(--good); cursor: default; user-select: auto; }
+body.quiz td.good.shown b { color: var(--good); }
+body.quiz td.good.shown::after { content: none; }
+
+.ed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ed div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; min-width: 0; }
+.ed .snd { font-family: var(--font-mono); font-weight: 600; font-size: 18px; color: var(--accent); }
+.ed small { color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) { .ed { grid-template-columns: 1fr; } }
+
+.map td:first-child { font-weight: 700; white-space: nowrap; }
+footer { margin-top: 28px; color: var(--muted); font-size: 13.5px; display: grid; gap: 6px; }
+
+
+.forms-grid { display: grid; gap: 12px; }
+.forms { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+.forms-title { font-weight: 700; font-size: 14.5px; padding: 8px 12px; background: var(--accent-soft); color: var(--accent); }
+.tbl-in { overflow-x: auto; }
+.forms table { font-size: 14px; }
+.forms thead th { background: var(--surface); }
+.forms th.sign { font-family: var(--font-body); font-size: 13px; text-transform: none; letter-spacing: 0; white-space: nowrap; background: var(--surface); font-weight: 600; width: 1%; }
+.sign span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; font-family: var(--font-mono); font-weight: 700; margin-right: 4px; }
+.sign.pos { color: var(--good); } .sign.pos span { background: var(--good-soft); }
+.sign.neg { color: var(--bad); } .sign.neg span { background: var(--bad-soft); }
+.sign.q { color: var(--key); } .sign.q span { background: var(--key-soft); }
+td.fx { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+.fnote { font-size: 13.5px; color: var(--muted); padding: 8px 12px; border-top: 1px solid var(--line); }
+.fnote b { color: var(--fg); }
+@media (max-width: 560px) { td.fx { white-space: normal; } }
+
+.pos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 620px) { .pos-grid { grid-template-columns: 1fr; } }
+.pos { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; border-top: 4px solid var(--c); }
+.pos h3 { margin: 0; color: var(--c); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.pos h3 small { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); }
+.pos p { font-size: 14.5px; }
+.pos .sfx { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.c-n { --c: var(--pn); --cs: var(--pn-soft); } .c-v { --c: var(--pv); --cs: var(--pv-soft); }
+.c-a { --c: var(--pa); --cs: var(--pa-soft); } .c-d { --c: var(--pd); --cs: var(--pd-soft); }
+.c-x { --c: var(--muted); --cs: var(--bg); }
+.parse { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.parse .w { display: inline-grid; justify-items: center; gap: 2px; padding: 3px 7px; border-radius: 5px; background: var(--cs); color: var(--c); font-weight: 600; }
+.parse .w small { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; opacity: .9; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; }
+.legend span { padding: 2px 8px; border-radius: 4px; background: var(--cs); color: var(--c); font-weight: 600; }
+.slot { font-family: var(--font-mono); font-size: 13px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--cs); color: var(--c); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">CBTW Speaking Test 2026 · Grammar</span>
+    <h1>Ngữ pháp cần chắc trước khi luyện nói</h1>
+    <p class="lede">Tổng hợp từ 5 bài của khóa Speaking Test Preparation. Các mục đánh dấu <b style="color:var(--key)">Ưu tiên</b> là những điểm Part 2 và Part 3 chấm kỹ nhất. Mỗi mục ghi rõ nó được dùng ở phần thi nào.</p>
+    <div class="score">
+      <span>Thang điểm: 7 tiêu chí × 0–6</span>
+      <span>B2 = <b>26</b></span>
+      <span>C1 = <b>33</b></span>
+      <span>Mục tiêu B2.2: <b>4</b> điểm ở cả 7 tiêu chí ≈ <b>28</b></span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Mục lục">
+    <a class="p" href="#s0">0 · Từ loại</a>
+    <a class="p" href="#s1">1 · Past vs Perfect</a>
+    <a class="p" href="#s2">2 · Past Continuous</a>
+    <a class="p" href="#s3">3 · Giữ thì quá khứ</a>
+    <a class="p" href="#s4">4 · V2/V3 &amp; -ed</a>
+    <a href="#s5">5 · Thì hiện tại</a>
+    <a href="#s6">6 · Tương lai</a>
+    <a class="p" href="#s7">7 · Câu điều kiện</a>
+    <a href="#s8">8 · Modal verbs</a>
+    <a href="#s9">9 · So sánh</a>
+    <a href="#s10">10 · V-ing</a>
+    <a href="#s11">11 · Mệnh đề quan hệ</a>
+    <a href="#s12">12 · Lỗi Part 1</a>
+    <a href="#map">Thì theo Part</a>
+  </nav>
+
+  <div class="controls">
+    <button class="toggle" id="quizToggle" type="button" aria-pressed="false">Chế độ tự kiểm tra</button>
+    <span>Ẩn cột đáp án đúng trong các bảng lỗi. Chạm vào ô để xem.</span>
+  </div>
+
+  <main>
+    <!-- 0 -->
+    <section id="s0" class="priority">
+      <div class="sec-head">
+        <h2><span class="n">00</span>Từ loại: danh, động, tính, trạng từ</h2>
+        <div class="tags"><span class="tag prio">Nền tảng</span><span class="tag">P1</span><span class="tag">P2</span><span class="tag">P3</span><span class="tag">P4</span></div>
+      </div>
+      <p>Các lỗi bạn hay mắc như <i>importance with me</i>, <i>clearly plan</i>, <i>feeling boring</i> đều do dùng sai từ loại. Trước khi chọn từ, hãy hỏi: <b>chỗ trống này cần loại từ nào?</b></p>
+
+      <div class="pos-grid">
+        <div class="pos c-n"><h3>Danh từ <small>NOUN · N</small></h3>
+          <p>Chỉ người, vật, sự việc, khái niệm. Trả lời câu hỏi <b>"cái gì? ai?"</b></p>
+          <p class="sfx">-tion · -ment · -ness · -ance/-ence · -ity · -er/-or · -ship</p>
+          <p><i>importance, communication, improvement, developer, responsibility</i></p></div>
+        <div class="pos c-v"><h3>Động từ <small>VERB · V</small></h3>
+          <p>Chỉ hành động hoặc trạng thái. Câu nào cũng phải có. Là phần <b>được chia thì</b> (thêm -s, -ed…).</p>
+          <p class="sfx">-ize · -ify · -ate · -en</p>
+          <p><i>improve, communicate, organize, clarify, decide</i></p></div>
+        <div class="pos c-a"><h3>Tính từ <small>ADJECTIVE · ADJ</small></h3>
+          <p>Mô tả <b>danh từ</b>. Trả lời câu hỏi <b>"như thế nào?"</b> cho người hoặc vật. Đứng trước danh từ hoặc sau <i>be</i>.</p>
+          <p class="sfx">-ful · -less · -ive · -al · -ous · -able · -ant/-ent · -ic · -ed/-ing</p>
+          <p><i>important, clear, useful, efficient, bored/boring</i></p></div>
+        <div class="pos c-d"><h3>Trạng từ <small>ADVERB · ADV</small></h3>
+          <p>Mô tả <b>động từ, tính từ hoặc cả câu</b>. Trả lời câu hỏi <b>"làm thế nào? khi nào? mức độ?"</b></p>
+          <p class="sfx">thường là tính từ + -ly · và: still, already, always, usually, very, really</p>
+          <p><i>clearly, quickly, especially, usually, already</i></p></div>
+      </div>
+
+      <h3>Họ từ (word family): một gốc, bốn loại</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Danh từ</th><th>Động từ</th><th>Tính từ</th><th>Trạng từ</th></tr></thead>
+        <tbody>
+          <tr><td>importance</td><td>—</td><td><b>important</b></td><td>importantly</td></tr>
+          <tr><td>clarity</td><td>clarify</td><td><b>clear</b></td><td><b>clearly</b></td></tr>
+          <tr><td><b>communication</b></td><td>communicate</td><td>communicative</td><td>—</td></tr>
+          <tr><td>improvement</td><td><b>improve</b></td><td>improved</td><td>—</td></tr>
+          <tr><td>development / developer</td><td>develop</td><td>developed</td><td>—</td></tr>
+          <tr><td>organization</td><td>organize</td><td><b>organized</b></td><td>—</td></tr>
+          <tr><td>efficiency</td><td>—</td><td>efficient</td><td>efficiently</td></tr>
+          <tr><td>decision</td><td>decide</td><td>decisive</td><td>decisively</td></tr>
+          <tr><td>responsibility</td><td>—</td><td>responsible</td><td>responsibly</td></tr>
+          <tr><td>boredom</td><td>bore</td><td><b>bored / boring</b></td><td>—</td></tr>
+          <tr><td>success</td><td>succeed</td><td>successful</td><td>successfully</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Vị trí trong câu: nhìn từ đứng trước chỗ trống</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Mẫu</th><th>Cần</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="slot c-x">a / the / my</span> + ___ + <span class="slot c-n">N</span></td><td style="color:var(--pa);font-weight:700">Tính từ</td><td>a <b>clear</b> plan · my <b>main</b> goal</td></tr>
+          <tr><td><span class="slot c-x">a / the / my</span> + ___ (hết cụm)</td><td style="color:var(--pn);font-weight:700">Danh từ</td><td>the <b>importance</b> of English · my <b>communication</b></td></tr>
+          <tr><td><span class="slot c-v">be / feel / get / seem / become</span> + ___</td><td style="color:var(--pa);font-weight:700">Tính từ</td><td>Tet is <b>important</b>. I get <b>bored</b>.</td></tr>
+          <tr><td>___ + <span class="slot c-v">V</span> &nbsp;hoặc&nbsp; <span class="slot c-v">V</span> + (tân ngữ) + ___</td><td style="color:var(--pd);font-weight:700">Trạng từ</td><td>We <b>quickly</b> fixed it · We fixed it <b>quickly</b></td></tr>
+          <tr><td>___ + <span class="slot c-a">ADJ</span></td><td style="color:var(--pd);font-weight:700">Trạng từ</td><td><b>especially</b> important · <b>really</b> busy</td></tr>
+          <tr><td><span class="slot c-x">to</span> + ___</td><td style="color:var(--pv);font-weight:700">Động từ nguyên mẫu</td><td>to <b>become</b> · to <b>improve</b></td></tr>
+          <tr><td><span class="slot c-x">giới từ</span> (on, for, by, about, like…) + ___</td><td style="color:var(--pn);font-weight:700">Danh từ hoặc V-ing</td><td>focus on <b>improving</b> · good at <b>communication</b></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="rule">
+        <p><strong>💡 Mẹo: gặp <i>is / are / was / feel / get</i> → bỏ đuôi -ly</strong></p>
+        <ul>
+          <li>The document is <s>clearly</s> → is <b class="hl">clear</b>.</li>
+          <li>Tet is <s>importantly</s> → is <b class="hl">important</b>.</li>
+          <li>I feel <s>badly</s> → feel <b class="hl">bad</b>. · I get <s>boringly</s> → get <b class="hl">bored</b>.</li>
+          <li>Ngoại lệ: <i>-ly</i> đứng trước tính từ / V3 thì giữ: The document is <b class="hl">clearly written</b>. Tet is <b class="hl">especially important</b>.</li>
+        </ul>
+        <p>Lý do: sau <i>be</i> là mô tả chủ ngữ (danh từ) → cần <b>tính từ</b>. Trạng từ chỉ mô tả động từ, tính từ hoặc cả câu.</p>
+      </div>
+
+      <h3>Trạng từ bổ nghĩa cho động từ (-ly): 2 vị trí đúng, 1 vị trí sai</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Vị trí</th><th>Ví dụ</th><th>Khi nào dùng</th></tr></thead>
+        <tbody>
+          <tr><td>① <b>Trước</b> động từ chính<br><span class="slot c-n">S</span> + <span class="slot c-d">ADV</span> + <span class="slot c-v">V</span> + O</td><td>My team <b>quickly</b> fixed the bug.</td><td>Kể chuyện mượt; nhấn vào <i>hành động</i>. Tốt khi tân ngữ dài.</td></tr>
+          <tr><td>② <b>Cuối</b> câu, sau tân ngữ<br><span class="slot c-n">S</span> + <span class="slot c-v">V</span> + O + <span class="slot c-d">ADV</span></td><td>My team fixed the bug <b>quickly</b>.</td><td>Nhấn vào <i>cách thức</i> (nhanh). Thông tin cuối câu được nhấn mạnh.</td></tr>
+          <tr><td class="bad">✗ Giữa động từ và tân ngữ<br>S + V + <s>ADV</s> + O</td><td class="bad">My team fixed <s>quickly</s> the bug.</td><td>Sai. Không bao giờ chen trạng từ vào giữa V và tân ngữ.</td></tr>
+          <tr><td>Động từ không có tân ngữ</td><td>She speaks <b>clearly</b>. · It grew <b>fast</b>.</td><td>Thường đặt ngay sau động từ.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Cả ① và ② đều bổ nghĩa cho động từ <i>fixed</i>. Vị trí thay đổi nhưng chức năng vẫn vậy. Lưu ý: trạng từ -ly (<i>quickly, clearly, carefully</i>) đổi chỗ được, còn nhóm tần suất bên dưới (<i>usually, still, already</i>) thì gần như cố định.</p>
+
+      <h3>Trạng từ chỉ tần suất và thời gian: đặt ở đâu?</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Quy tắc</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>Trước động từ thường</td><td>I <b>usually</b> code in the morning. I <b>already</b> have a few ideas.</td></tr>
+          <tr><td>Sau động từ <i>be</i></td><td>I was <b>still</b> single. She is <b>always</b> busy.</td></tr>
+          <tr><td>Giữa trợ động từ và động từ chính</td><td>I have <b>already</b> started. I can <b>still</b> remember it.</td></tr>
+          <tr><td>Trạng từ chỉ thời gian: cuối câu (hoặc đầu câu)</td><td>We fixed it <b>yesterday</b>. <b>Last Tet</b>, I was single.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Phân tích câu (màu theo từ loại)</h3>
+      <div class="legend"><span class="c-n">N danh từ</span><span class="c-v">V động từ</span><span class="c-a">ADJ tính từ</span><span class="c-d">ADV trạng từ</span><span class="c-x">— từ khác</span></div>
+      <div class="parse"><span class="w c-x">My<small>—</small></span><span class="w c-n">team<small>N</small></span><span class="w c-d">quickly<small>ADV</small></span><span class="w c-v">fixed<small>V</small></span><span class="w c-x">a<small>—</small></span><span class="w c-a">serious<small>ADJ</small></span><span class="w c-n">bug<small>N</small></span><span class="w c-d">yesterday<small>ADV</small></span><span class="w c-x">.<small>—</small></span></div>
+      <p>Khung câu cơ bản: <b>Chủ ngữ (N) + Động từ (V) + Tân ngữ (N)</b>. Tính từ gắn vào danh từ, trạng từ gắn vào động từ, tính từ hoặc cả câu. Ở đây <i>quickly</i> đứng ở vị trí ① (trước động từ); nói <i>fixed a serious bug <b>quickly</b></i> (vị trí ②) cũng đúng.</p>
+      <div class="parse"><span class="w c-n">Tet<small>N</small></span><span class="w c-v">is<small>V</small></span><span class="w c-d">especially<small>ADV</small></span><span class="w c-a">important<small>ADJ</small></span><span class="w c-x">for<small>—</small></span><span class="w c-x">me<small>—</small></span><span class="w c-x">.<small>—</small></span></div>
+      <p>Sau <i>is</i> cần tính từ (<i>important</i>). Trạng từ <i>especially</i> bổ nghĩa cho tính từ đó.</p>
+      <div class="parse"><span class="w c-x">I<small>—</small></span><span class="w c-x">didn't<small>—</small></span><span class="w c-v">have<small>V</small></span><span class="w c-x">a<small>—</small></span><span class="w c-a">clear<small>ADJ</small></span><span class="w c-n">plan<small>N</small></span><span class="w c-x">.<small>—</small></span></div>
+      <p>Giữa <i>a</i> và danh từ <i>plan</i> cần tính từ (<i>clear</i>), không phải trạng từ (<i>clearly</i>).</p>
+      <div class="parse"><span class="w c-a">Good<small>ADJ</small></span><span class="w c-n">English<small>N</small></span><span class="w c-v">helps<small>V</small></span><span class="w c-x">me<small>—</small></span><span class="w c-v">communicate<small>V</small></span><span class="w c-d">clearly<small>ADV</small></span><span class="w c-x">with<small>—</small></span><span class="w c-n">clients<small>N</small></span><span class="w c-x">.<small>—</small></span></div>
+      <p>Cùng gốc nhưng khác vị trí: <i>good</i> (tính từ) mô tả <i>English</i>; <i>clearly</i> (trạng từ) mô tả <i>communicate</i>.</p>
+      <div class="parse"><span class="w c-x">I<small>—</small></span><span class="w c-v">was<small>V</small></span><span class="w c-d">still<small>ADV</small></span><span class="w c-a">single<small>ADJ</small></span><span class="w c-x">,<small>—</small></span><span class="w c-x">but<small>—</small></span><span class="w c-x">I<small>—</small></span><span class="w c-d">already<small>ADV</small></span><span class="w c-v">have<small>V</small></span><span class="w c-x">a<small>—</small></span><span class="w c-x">few<small>—</small></span><span class="w c-n">ideas<small>N</small></span><span class="w c-x">.<small>—</small></span></div>
+
+      <h3>Tính từ -ed và -ing</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>-ed: cảm xúc của người</th><th>-ing: thứ gây ra cảm xúc</th></tr></thead>
+        <tbody>
+          <tr><td>I'm <b>bored</b>.</td><td>The meeting is <b>boring</b>.</td></tr>
+          <tr><td>I'm <b>interested</b> in AI.</td><td>AI is <b>interesting</b>.</td></tr>
+          <tr><td>I felt <b>tired</b> after work.</td><td>It was a <b>tiring</b> day.</td></tr>
+          <tr><td>I was <b>excited</b> about the trip.</td><td>It was an <b>exciting</b> trip.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Lỗi từ loại của chính bạn</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+        <tbody>
+          <tr><td class="bad">The importance thing</td><td class="good">The most <b>important</b> thing</td><td>Trước danh từ <i>thing</i> cần tính từ</td></tr>
+          <tr><td class="bad">Tet is especially importance</td><td class="good">Tet is especially <b>important</b></td><td>Sau <i>is</i> cần tính từ</td></tr>
+          <tr><td class="bad">Skills are importance to become…</td><td class="good">Skills are <b>important</b> for becoming…</td><td>Sau <i>are</i> cần tính từ</td></tr>
+          <tr><td class="bad">I didn't have clearly plan</td><td class="good">I didn't have a <b>clear</b> plan</td><td>Giữa <i>a</i> và danh từ cần tính từ</td></tr>
+          <tr><td class="bad">without any feeling boring</td><td class="good">without <b>getting bored</b></td><td>Người cảm thấy chán thì dùng -ed</td></tr>
+          <tr><td class="bad">I'm type of introvert person</td><td class="good">I'm an <b>introverted</b> person / I'm an <b>introvert</b></td><td>Trước <i>person</i> cần tính từ; <i>introvert</i> là danh từ</td></tr>
+          <tr><td class="bad">I comeback to my house</td><td class="good">I <b>come back</b> home</td><td><i>comeback</i> là danh từ; động từ là <i>come back</i></td></tr>
+          <tr><td class="bad">I still was single</td><td class="good">I was <b>still</b> single</td><td>Trạng từ đứng sau <i>be</i></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Tự kiểm tra: chọn dạng đúng</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Câu</th><th>Đáp án</th></tr></thead>
+        <tbody>
+          <tr><td>English is very ___ for my job. (importance)</td><td class="good"><b>important</b> (sau <i>very</i>, sau <i>is</i>)</td></tr>
+          <tr><td>I want to ___ my English. (improvement)</td><td class="good"><b>improve</b> (sau <i>to</i>)</td></tr>
+          <tr><td>She explained the problem very ___. (clear)</td><td class="good"><b>clearly</b> (mô tả động từ <i>explained</i>)</td></tr>
+          <tr><td>Good ___ is key in a team. (communicate)</td><td class="good"><b>communication</b> (chủ ngữ, sau tính từ <i>good</i>)</td></tr>
+          <tr><td>AI makes us more ___. (efficiency)</td><td class="good"><b>efficient</b> (make + O + tính từ)</td></tr>
+          <tr><td>I ___ finished the task. (already, đặt vị trí)</td><td class="good">I have <b>already</b> finished the task.</td></tr>
+          <tr><td>That meeting was really ___. (bore)</td><td class="good"><b>boring</b> (cuộc họp gây chán)</td></tr>
+          <tr><td>She is a very ___ manager. (decide)</td><td class="good"><b>decisive</b> (trước danh từ <i>manager</i>)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Bật <b>Chế độ tự kiểm tra</b> ở đầu trang để ẩn cột đáp án.</p>
+    </section>
+
+    <!-- 1 -->
+    <section id="s1" class="priority">
+      <div class="sec-head">
+        <h2><span class="n">01</span>Past Simple và Present Perfect</h2>
+        <div class="tags"><span class="tag prio">Ưu tiên</span><span class="tag">P1</span><span class="tag">P2</span><span class="tag">P3</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Past Simple</th><th>Present Perfect</th></tr></thead>
+        <tbody>
+          <tr><td><b>Khi nào</b></td><td>Việc đã xong, có mốc thời gian</td><td>Trải nghiệm tính đến nay; việc bắt đầu trong quá khứ và vẫn còn liên quan</td></tr>
+          <tr><td><b>Dấu hiệu</b></td><td>yesterday, last week, ago, in 2022, when I first…</td><td>ever, never, since, for, many times, so far, recently</td></tr>
+          <tr><td><b>Ví dụ</b></td><td>I <b>solved</b> a serious bug <b>last Friday</b>.</td><td>I <b>have learned</b> a lot about teamwork in this role.</td></tr>
+          <tr><td></td><td>Our team <b>finished</b> the update <b>two days ago</b>.</td><td>I <b>have improved</b> a lot <b>since</b> I joined this team.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Công thức</h3>
+      <div class="forms-grid"><div class="forms"><div class="forms-title">Past Simple</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + V2 / V-ed</td><td>I <b>fixed</b> the bug yesterday. We <b>had</b> a meeting last week.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + didn't + V</td><td>I <b>didn't fix</b> it until Monday.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Did + S + V?</td><td><b>Did</b> you <b>fix</b> it? → Yes, I did. / No, I didn't.<br>What <b>did</b> you <b>study</b> at university?</td></tr></tbody></table></div><p class="fnote">Động từ <b>be</b>: was / were → wasn't / weren't → Was / Were + S…? (I <b>was</b> nervous. <b>Were</b> you late?)</p></div>
+      <div class="forms"><div class="forms-title">Present Perfect</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + have / has + V3</td><td>I<b>'ve learned</b> a lot in this role. She <b>has worked</b> here for two years.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + haven't / hasn't + V3</td><td>I <b>haven't used</b> that tool yet.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Have / Has + S + V3?</td><td><b>Have</b> you ever <b>worked</b> on something that made you feel proud? → Yes, I have. / No, I haven't.<br>How long <b>have</b> you <b>worked</b> here?</td></tr></tbody></table></div></div>
+      <div class="forms"><div class="forms-title">Present Perfect Continuous</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + have / has been + V-ing</td><td>I<b>'ve been living</b> in HCMC for two years.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + haven't / hasn't been + V-ing</td><td>I <b>haven't been sleeping</b> well recently.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Have / Has + S + been + V-ing?</td><td>How long <b>have</b> you <b>been working</b> at CBTW?</td></tr></tbody></table></div></div>
+      </div>
+      <div class="rule">
+        <p><strong>Quy tắc vàng: nghe thì của câu hỏi</strong></p>
+        <ul>
+          <li>Câu hỏi có <em class="hl">did / was / were</em> thì trả lời bằng <b class="hl">Past Simple</b>.</li>
+          <li>Câu hỏi <em class="hl">Have you ever…?</em> thì mở đầu bằng <b class="hl">Yes, I have / No, I haven't, actually</b>, sau đó kể chi tiết bằng Past Simple.</li>
+          <li>Không dùng <span class="formula">have + V3</span> đi cùng mốc thời gian đã kết thúc. Chỉ cần <b>một</b> từ chỉ thời gian.</li>
+        </ul>
+      </div>
+      <p class="ex">"Yes, I <b>have</b>. One example that comes to mind <b>was</b> when I <b>had</b> to learn React in two weeks."</p>
+      <h3>since và for</h3>
+      <ul>
+        <li><b class="hl">since</b> + mốc thời gian: I've worked here <b class="hl">since 2024</b>.</li>
+        <li><b class="hl">for</b> + khoảng thời gian: I've been married <b class="hl">for three years</b>.</li>
+        <li>Muốn nhấn mạnh hành động kéo dài, dùng <span class="formula">have been + V-ing</span>: I<b class="hl">'ve been living</b> in HCMC for the past two years.</li>
+      </ul>
+      <div class="tbl"><table>
+        <thead><tr><th>Sai</th><th>Đúng</th></tr></thead>
+        <tbody>
+          <tr><td class="bad">I have solved it yesterday.</td><td class="good">I <b>solved</b> it yesterday.</td></tr>
+          <tr><td class="bad">I have worked on that task previously last week.</td><td class="good">I <b>worked</b> on that task last week.</td></tr>
+          <tr><td class="bad">Yes, I do. It is the last project I work on…</td><td class="good">Yes, I <b>have</b>. It <b>was</b> the last project I <b>worked</b> on…</td></tr>
+          <tr><td class="bad">Yes, I learn many difficult things.</td><td class="good">Yes, I <b>have learned</b> some difficult things.</td></tr>
+          <tr><td class="bad">I have seen him yesterday.</td><td class="good">I <b>saw</b> him yesterday.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2" class="priority">
+      <div class="sec-head">
+        <h2><span class="n">02</span>Past Continuous để mở đầu câu chuyện</h2>
+        <div class="tags"><span class="tag prio">Ưu tiên</span><span class="tag">P3</span></div>
+      </div>
+      <p><span class="formula">was / were + V-ing</span> mô tả bối cảnh: một việc đang diễn ra thì có chuyện khác xảy ra.</p>
+      <div class="forms-grid"><div class="forms"><div class="forms-title">Past Continuous</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + was / were + V-ing</td><td>I <b>was working</b> on a project when the client reported a bug.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + wasn't / weren't + V-ing</td><td>We <b>weren't expecting</b> any changes.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Was / Were + S + V-ing?</td><td>What <b>were</b> you <b>working</b> on at that time?</td></tr></tbody></table></div></div>
+      </div>
+      <p class="ex">A few months ago, I <b>was working</b> on a project where the client <b>reported</b> a serious bug.</p>
+      <p class="ex">A few months ago I <b>was building</b> an app for finding good prices when…</p>
+      <p>Câu đầu dùng Past Continuous để dựng bối cảnh. Các câu sau dùng Past Simple cho từng hành động.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3" class="priority">
+      <div class="sec-head">
+        <h2><span class="n">03</span>Giữ nguyên thì quá khứ khi kể chuyện</h2>
+        <div class="tags"><span class="tag prio">Ưu tiên</span><span class="tag">P3</span></div>
+      </div>
+      <p>Lỗi số 1 trong tài liệu: đang kể chuyện thì trượt về thì hiện tại hoặc tương lai.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Sai</th><th>Đúng</th></tr></thead>
+        <tbody>
+          <tr><td class="bad">There was a bug and the client is not happy.</td><td class="good">…the client <b>was</b> not happy.</td></tr>
+          <tr><td class="bad">I take the AI course last month.</td><td class="good">I <b>took</b> the AI course last month.</td></tr>
+          <tr><td class="bad">My manager give me some tough feedback.</td><td class="good">My manager <b>gave</b> me some tough feedback.</td></tr>
+          <tr><td class="bad">I fix many bugs in that session.</td><td class="good">I <b>fixed</b> many bugs in that session.</td></tr>
+          <tr><td class="bad">We have a misunderstanding, so I clarify it later.</td><td class="good">We <b>had</b> a misunderstanding, so I <b>clarified</b> it later.</td></tr>
+          <tr><td class="bad">A few months ago I build an app…</td><td class="good">A few months ago I <b>was building</b> an app…</td></tr>
+          <tr><td class="bad">One difficult problem I remember is…</td><td class="good">One difficult problem I remember <b>was</b>…</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Chuỗi hành động mẫu</h3>
+      <p class="ex"><b>First</b>, I check<b>ed</b> the logs and tri<b>ed</b> to reproduce the issue. <b>Then</b> I discuss<b>ed</b> it with a teammate and we trac<b>ed</b> it back to a recent code change. <b>After that</b>, we fix<b>ed</b> the bug, test<b>ed</b> it again, and inform<b>ed</b> the client. <b>In the end</b>, the feature work<b>ed</b> properly.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4" class="priority">
+      <div class="sec-head">
+        <h2><span class="n">04</span>Động từ bất quy tắc và phát âm -ed</h2>
+        <div class="tags"><span class="tag prio">Ưu tiên</span><span class="tag">P2</span><span class="tag">P3</span></div>
+      </div>
+      <div class="tbl"><table class="mono">
+        <thead><tr><th>V1</th><th>V2</th><th>V3</th><th>V1</th><th>V2</th><th>V3</th></tr></thead>
+        <tbody>
+          <tr><td>choose</td><td><b>chose</b></td><td>chosen</td><td>find</td><td><b>found</b></td><td>found</td></tr>
+          <tr><td>go</td><td><b>went</b></td><td>gone</td><td>have</td><td><b>had</b></td><td>had</td></tr>
+          <tr><td>take</td><td><b>took</b></td><td>taken</td><td>make</td><td><b>made</b></td><td>made</td></tr>
+          <tr><td>build</td><td><b>built</b></td><td>built</td><td>think</td><td><b>thought</b></td><td>thought</td></tr>
+          <tr><td>give</td><td><b>gave</b></td><td>given</td><td>learn</td><td><b>learned</b></td><td>learned</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Phát âm đuôi -ed</h3>
+      <div class="ed">
+        <div><span class="snd">/t/</span><small>sau âm vô thanh: k, p, s, sh, ch, f</small><span>worked, fixed, checked, discussed</span></div>
+        <div><span class="snd">/d/</span><small>sau âm hữu thanh</small><span>solved, learned, studied, explained</span></div>
+        <div><span class="snd">/ɪd/</span><small>sau t hoặc d</small><span>started, tested, updated, needed</span></div>
+      </div>
+      <div class="rule">
+        <p><strong>Sau did / didn't, động từ trở về nguyên mẫu</strong></p>
+        <p>I didn't <s>watched</s> → I didn't <b class="hl">watch</b> the movie. · Did you <b class="hl">learn</b> it quickly?</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <div class="sec-head">
+        <h2><span class="n">05</span>Các thì hiện tại cho cuộc sống hiện nay</h2>
+        <div class="tags"><span class="tag">P1</span><span class="tag">P2</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Thì</th><th>Dùng khi</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Present Simple</b></td><td>Thói quen, sự thật</td><td>I <b>work</b> as a front-end engineer. Most days I just <b>go</b> home and <b>have</b> dinner.</td></tr>
+          <tr><td><b>Present Continuous</b></td><td>Việc tạm thời, đang diễn ra</td><td>Currently, I<b>'m staying</b> in a small apartment near the office.</td></tr>
+          <tr><td><b>used to + V</b></td><td>Thói quen hoặc tình trạng trước đây, nay không còn</td><td>I <b>used to live</b> in Da Lat.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="forms-grid"><div class="forms"><div class="forms-title">Present Simple</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + V / V(s/es)</td><td>I <b>work</b> from home on Fridays. My wife <b>works</b> in a bank.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + don't / doesn't + V</td><td>I <b>don't drive</b> to work. He <b>doesn't like</b> long meetings.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Do / Does + S + V?</td><td>What <b>do</b> you usually <b>do</b> after work? <b>Does</b> your team <b>work</b> remotely?</td></tr></tbody></table></div><p class="fnote">He / she / it: thêm -s ở câu khẳng định. Với doesn't / does thì động từ về nguyên mẫu: ❌ doesn't likes → ✅ doesn't like.</p></div>
+      <div class="forms"><div class="forms-title">Present Continuous</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + am / is / are + V-ing</td><td>Currently, I<b>'m staying</b> near the office.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + am not / isn't / aren't + V-ing</td><td>I<b>'m not working</b> on that project anymore.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Am / Is / Are + S + V-ing?</td><td>What <b>are</b> you <b>working</b> on these days?</td></tr></tbody></table></div></div>
+      <div class="forms"><div class="forms-title">used to</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + used to + V</td><td>I <b>used to live</b> in Da Lat.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + didn't use to + V</td><td>I <b>didn't use to drink</b> coffee.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Did + S + use to + V?</td><td><b>Did</b> you <b>use to live</b> in Da Lat?</td></tr></tbody></table></div><p class="fnote">Sau did / didn't viết <b>use to</b>, không viết used to.</p></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Sai</th><th>Đúng</th></tr></thead>
+        <tbody>
+          <tr><td class="bad">We are not have any kids.</td><td class="good">We <b>don't have</b> any kids (yet).</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <div class="sec-head">
+        <h2><span class="n">06</span>Nói về tương lai</h2>
+        <div class="tags"><span class="tag">P1</span><span class="tag">P4</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Cấu trúc</th><th>Dùng khi</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="formula">be + V-ing</span></td><td>Kế hoạch đã chốt</td><td>We <b>are taking</b> our first overseas trip next year.</td></tr>
+          <tr><td><span class="formula">be going to</span></td><td>Dự định</td><td>We<b>'re going to</b> Australia.</td></tr>
+          <tr><td><span class="formula">plan to / hope to + V</span></td><td>Mục tiêu</td><td>I <b>plan to</b> spend a lot of time with my kids.</td></tr>
+          <tr><td><span class="formula">look forward to + V-ing</span></td><td>Mong chờ</td><td>That's something we <b>are looking forward to</b>.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="forms-grid"><div class="forms"><div class="forms-title">be going to (dự định)</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + am / is / are going to + V</td><td>We<b>'re going to visit</b> Sydney.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + am not / isn't / aren't going to + V</td><td>I<b>'m not going to change</b> jobs this year.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Am / Is / Are + S + going to + V?</td><td>What <b>are</b> you <b>going to do</b> this Tet?</td></tr></tbody></table></div></div>
+      <div class="forms"><div class="forms-title">Present Continuous (kế hoạch đã chốt)</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + am / is / are + V-ing + thời gian</td><td>We<b>'re taking</b> our first overseas trip next year.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + am not / isn't / aren't + V-ing</td><td>We <b>aren't taking</b> any trips this year.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Am / Is / Are + S + V-ing?</td><td><b>Are</b> you <b>doing</b> anything special this weekend?</td></tr></tbody></table></div></div>
+      <div class="forms"><div class="forms-title">will (dự đoán, ý kiến, Part 4)</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">S + will + V</td><td>I think AI <b>will change</b> the way we work.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">S + won't + V</td><td>AI <b>won't replace</b> good developers.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">(Wh-) Will + S + V?</td><td><b>Will</b> remote work <b>become</b> more common?</td></tr></tbody></table></div></div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7" class="priority">
+      <div class="sec-head">
+        <h2><span class="n">07</span>Câu điều kiện</h2>
+        <div class="tags"><span class="tag prio">Ưu tiên</span><span class="tag">P2</span><span class="tag">P3</span><span class="tag">P4</span></div>
+      </div>
+      <h3>Loại 2 (giả định): <span class="formula">If + V2, would + V</span></h3>
+      <p class="ex">If I <b>had</b> to choose, I<b>'d say</b> working from home suits me better.</p>
+      <p class="ex">If I <b>could</b> do it again, I <b>would</b> ask more questions earlier.</p>
+      <p class="ex">If I <b>had</b> another chance, I <b>would</b>…</p>
+      <h3>Loại 3 (tiếc nuối về quá khứ): <span class="formula">If + had V3, would have V3</span></h3>
+      <p class="ex">If I <b>had checked</b> the logs earlier, we <b>would have saved</b> a lot of time.</p>
+      <div class="forms-grid"><div class="forms"><div class="forms-title">Điều kiện loại 2</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">If + S + V2, S + would + V</td><td>If I <b>had</b> to choose, I<b>'d say</b> working from home.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">If + S + didn't + V, S + wouldn't + V</td><td>If I <b>didn't have</b> a deadline, I <b>wouldn't work</b> late.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">What would + S + V + if + S + V2?</td><td>What <b>would</b> you <b>do</b> if you <b>were</b> the manager?</td></tr></tbody></table></div><p class="fnote">Với be, dùng <b>were</b> cho mọi ngôi: If I <b>were</b> you…</p></div>
+      <div class="forms"><div class="forms-title">Điều kiện loại 3</div><div class="tbl-in"><table><thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead><tbody><tr><th scope="row" class="sign pos"><span>+</span> Khẳng định</th><td class="fx">If + S + had V3, S + would have V3</td><td>If I <b>had checked</b> the logs earlier, we <b>would have saved</b> time.</td></tr><tr><th scope="row" class="sign neg"><span>−</span> Phủ định</th><td class="fx">If + S + hadn't V3, S + wouldn't have V3</td><td>If we <b>hadn't tested</b> it again, the client <b>wouldn't have been</b> happy.</td></tr><tr><th scope="row" class="sign q"><span>?</span> Nghi vấn</th><td class="fx">What would + S + have V3 + if…?</td><td>What <b>would</b> you <b>have done</b> if you <b>had had</b> more time?</td></tr></tbody></table></div></div>
+      </div>
+      <p>Loại 2 dùng để chọn một bên trong câu hỏi Either/Or (Part 2) và để kết câu chuyện Part 3 bằng "điều tôi sẽ làm khác". Loại 3 giúp thể hiện trình độ cao hơn.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <div class="sec-head">
+        <h2><span class="n">08</span>Modal verbs để thể hiện sắc thái</h2>
+        <div class="tags"><span class="tag">P4</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Nghĩa</th><th>Từ</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>Lời khuyên</td><td><b>should, ought to</b></td><td>Companies <b>ought to</b> invest in training.</td></tr>
+          <tr><td>Khả năng</td><td><b>may, might, could</b></td><td>Staff <b>might</b> leave later. A strong learning culture <b>may</b> encourage people to stay.</td></tr>
+          <tr><td>Khả năng cao hơn</td><td><b>be more likely to</b></td><td>Managers <b>are more likely to</b> trust you.</td></tr>
+          <tr><td>Rào trước</td><td><b>can, tend to</b></td><td>People <b>can</b> get distracted. Online teamwork <b>can still</b> work well.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Đây là cách thể hiện "nuance" mà Part 4 chấm điểm: tránh <i>always</i> và <i>never</i> tuyệt đối.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9">
+      <div class="sec-head">
+        <h2><span class="n">09</span>So sánh hơn</h2>
+        <div class="tags"><span class="tag">P2</span><span class="tag">P4</span></div>
+      </div>
+      <ul>
+        <li>Skills are <b class="hl">more important than</b> relationships.</li>
+        <li>Relationships are <b class="hl">less important than</b> real, hard skills.</li>
+        <li>Learning is <b class="hl">easier</b> now <b class="hl">than</b> in the past.</li>
+        <li>The office is <b class="hl">better for</b> teamwork.</li>
+        <li>It makes <b class="hl">more</b> sense <b class="hl">to</b> have capable staff <b class="hl">than to</b> keep people under-trained.</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <div class="sec-head">
+        <h2><span class="n">10</span>V-ing làm chủ ngữ hoặc sau giới từ</h2>
+        <div class="tags"><span class="tag">P1</span><span class="tag">P4</span></div>
+      </div>
+      <ul>
+        <li>Làm chủ ngữ: <b class="hl">Spending</b> time with my family is a priority.</li>
+        <li>Sau giới từ: I'm really <b class="hl">into</b> hik<b class="hl">ing</b>. Nothing can replace study<b class="hl">ing</b> hard.</li>
+        <li>Sau like / enjoy / start / prefer: I like <b class="hl">hanging out</b> with friends. I recently started <b class="hl">playing</b> pickleball.</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section id="s11">
+      <div class="sec-head">
+        <h2><span class="n">11</span>Mệnh đề quan hệ</h2>
+        <div class="tags"><span class="tag">P3</span><span class="tag">P4</span></div>
+      </div>
+      <p>Giúp câu dài và mạch lạc hơn, tăng điểm Control &amp; Coherence.</p>
+      <ul>
+        <li>a project <b class="hl">where</b> the client reported a bug</li>
+        <li>People <b class="hl">who</b> arrive on time are usually well-prepared.</li>
+        <li>the last project <b class="hl">(that)</b> I worked on</li>
+        <li>a task <b class="hl">that</b> required a few skills I didn't have yet</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section id="s12">
+      <div class="sec-head">
+        <h2><span class="n">12</span>Lỗi nhỏ nhưng mất điểm ở Part 1</h2>
+        <div class="tags"><span class="tag">P1</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Sai</th><th>Đúng</th></tr></thead>
+        <tbody>
+          <tr><td class="bad">I have two child.</td><td class="good">I have two <b>children</b>.</td></tr>
+          <tr><td class="bad">one old sister and one young brother</td><td class="good">one <b>older</b> sister and one <b>younger</b> brother</td></tr>
+          <tr><td class="bad">I was born in nineteen and ninety-eight.</td><td class="good">I was born in <b>nineteen ninety-eight</b>.</td></tr>
+          <tr><td class="bad">I am got married. / I got married already.</td><td class="good">I'm <b>married</b>. / I <b>got married</b> in 2022.</td></tr>
+          <tr><td class="bad">I have married for three years.</td><td class="good">I<b>'ve been married</b> for three years.</td></tr>
+          <tr><td class="bad">I work here since 2024.</td><td class="good">I<b>'ve worked</b> here since 2024.</td></tr>
+          <tr><td class="bad">I am a software engineer in Infotrack.</td><td class="good">I'm a software engineer <b>with</b> Infotrack.</td></tr>
+          <tr><td class="bad">My major is IT.</td><td class="good">I <b>studied</b> IT at university.</td></tr>
+          <tr><td class="bad">I live in Chau Phong. But I've stayed in Go Vap since 2016.</td><td class="good">I'm <b>originally from</b> Chau Phong, but I <b>live in</b> Go Vap now.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Quê và nơi ở</h3>
+      <div class="tbl"><table>
+        <tbody>
+          <tr><td>I'm <b>originally from</b> Da Lat.</td><td>quê gốc</td></tr>
+          <tr><td>I <b>grew up in</b> Da Lat.</td><td>nơi lớn lên</td></tr>
+          <tr><td>I <b>used to live</b> in Da Lat.</td><td>nơi từng sống</td></tr>
+          <tr><td>Now, I <b>live in</b> HCMC.</td><td>nơi ở hiện tại</td></tr>
+          <tr><td>Currently, I'm <b>staying in</b> HCMC near the office.</td><td>ở tạm, vì công việc</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- map -->
+    <section id="map">
+      <div class="sec-head">
+        <h2>Thì nào dùng cho phần nào</h2>
+      </div>
+      <div class="tbl"><table class="map">
+        <thead><tr><th>Part</th><th>Thì và cấu trúc chính</th></tr></thead>
+        <tbody>
+          <tr><td>Part 1 · Giới thiệu</td><td>Present Simple, Present Continuous, Present Perfect (since/for), used to, tương lai (going to, be + V-ing)</td></tr>
+          <tr><td>Part 2 · Hội thoại</td><td><b>Nghe đúng thì của câu hỏi</b> (Past Simple hoặc Present Perfect), điều kiện loại 2, so sánh hơn</td></tr>
+          <tr><td>Part 3 · STAR</td><td>Past Continuous để mở đầu, <b>Past Simple suốt câu chuyện</b>, điều kiện loại 2 hoặc 3 ở phần kết</td></tr>
+          <tr><td>Part 4 · Thảo luận sâu</td><td><b>Kết hợp nhiều thì</b>, modal verbs, so sánh, V-ing, mệnh đề quan hệ</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Cách ôn nhanh:</b> viết 2 câu của riêng bạn cho mỗi mục từ 1 đến 7 rồi đọc to. Mỗi ngày dành 10 phút đọc to hoặc xem video tiếng Anh.</p>
+    <p>Nguồn: Speaking Test Preparation Course 2026, Lesson 01–05.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('quizToggle');
+  function setQuiz(on) {
+    document.body.classList.toggle('quiz', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? 'Hiện tất cả đáp án' : 'Chế độ tự kiểm tra';
+    if (!on) document.querySelectorAll('td.good.shown').forEach(function (td) { td.classList.remove('shown'); });
+    try { localStorage.setItem('quiz', on ? '1' : '0'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setQuiz(!document.body.classList.contains('quiz')); });
+  document.addEventListener('click', function (e) {
+    var td = e.target.closest && e.target.closest('td.good');
+    if (td && document.body.classList.contains('quiz')) td.classList.add('shown');
+  });
+  try { if (localStorage.getItem('quiz') === '1') setQuiz(true); } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
